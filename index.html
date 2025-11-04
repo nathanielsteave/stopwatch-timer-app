@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stopwatch & Timer</title>
+
+        <!-- Impor Font (Inter) -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap"
+            rel="stylesheet">
+
+        <!-- Impor Font Awesome (untuk Ikon) -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+        <!-- Tautkan ke file CSS eksternal -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="container">
+            <!-- Tombol Dark Mode -->
+            <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <!-- Header (Mode Switcher) -->
+            <header class="app-header">
+                <button id="mode-stopwatch"
+                    class="mode-btn active">Stopwatch</button>
+                <button id="mode-timer" class="mode-btn">Timer</button>
+            </header>
+
+            <!-- Body Aplikasi -->
+            <main class="app-body">
+
+                <!-- Panel Stopwatch -->
+                <div id="stopwatch-panel" class="panel active">
+                    <div class="display"
+                        id="stopwatch-display">00:00:00.00</div>
+                    <div class="controls">
+                        <button id="stopwatch-lap" class="control-btn"
+                            aria-label="Lap" disabled>
+                            <i class="fas fa-flag"></i>
+                        </button>
+                        <button id="stopwatch-start-stop"
+                            class="control-btn main start" aria-label="Start">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <ul id="lap-list">
+                        <!-- Lap akan muncul di sini -->
+                    </ul>
+                </div>
+
+                <!-- Panel Timer -->
+                <div id="timer-panel" class="panel">
+                    <div class="timer-inputs" id="timer-inputs">
+                        <input type="number" id="timer-hours" min="0" max="99"
+                            value="00">
+                        <span>:</span>
+                        <input type="number" id="timer-minutes" min="0" max="59"
+                            value="05">
+                        <span>:</span>
+                        <input type="number" id="timer-seconds" min="0" max="59"
+                            value="00">
+                    </div>
+                    <div class="display" id="timer-display"
+                        style="display: none;">00:05:00</div>
+
+                    <div class="controls">
+                        <button id="timer-reset" class="control-btn neutral"
+                            aria-label="Reset">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button id="timer-start-stop"
+                            class="control-btn main start" aria-label="Start">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- Tautkan ke file JavaScript eksternal -->
+        <script src="script.js"></script>
+    </body>
+</html>

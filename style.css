@@ -1,0 +1,291 @@
+/* 1. Variabel CSS (Palet Warna) */
+:root {
+    /* Light Mode */
+    --bg-color: #f0f2f5;
+    --container-bg: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(222, 226, 230, 0.7);
+    --text-color: #212529;
+    --text-light: #6c757d;
+    --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --blur-strength: 10px;
+    --input-bg: rgba(0, 0, 0, 0.03);
+    --mode-btn-bg: rgba(0, 0, 0, 0.05);
+
+    /* Warna Kontrol */
+    --color-start: #34c759; /* Hijau */
+    --color-stop: #ff3b30; /* Merah */
+    --color-neutral: #8e8e93; /* Abu-abu netral */
+    --color-lap-text: #007aff; /* Biru */
+}
+
+/* Dark Mode (Class 'dark-mode' pada body) */
+body.dark-mode {
+    --bg-color: #1c1c1e;
+    --container-bg: rgba(28, 28, 30, 0.8);
+    --border-color: rgba(60, 60, 67, 0.7);
+    --text-color: #f2f2f7;
+    --text-light: #8e8e93;
+    --shadow-base: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --input-bg: rgba(255, 255, 255, 0.08);
+    --mode-btn-bg: rgba(255, 255, 255, 0.1);
+
+    /* Warna Kontrol Dark */
+    --color-start: #30d158;
+    --color-stop: #ff453a;
+    --color-neutral: #8e8e93;
+    --color-lap-text: #0a84ff;
+}
+
+/* 2. Reset dasar dan gaya body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 25px 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 3. Kontainer utama (Glassmorphism) */
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: var(--container-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow-base);
+    padding: 30px;
+    backdrop-filter: blur(var(--blur-strength));
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 4. Tombol Dark Mode */
+#dark-mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#dark-mode-toggle:hover {
+    background-color: var(--border-color);
+}
+
+/* 5. Header (Mode Switcher) */
+.app-header {
+    display: flex;
+    background-color: var(--mode-btn-bg);
+    border-radius: 10px;
+    padding: 5px;
+    margin-bottom: 30px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.mode-btn.active {
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 6. Panel Konten (Stopwatch & Timer) */
+.panel {
+    display: none; /* Sembunyikan panel by default */
+    text-align: center;
+}
+.panel.active {
+    display: block; /* Tampilkan panel yang aktif */
+}
+
+/* 7. Tampilan Waktu (Display) */
+.display {
+    font-family: 'Roboto Mono', 'Courier New', Courier, monospace;
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* 8. Kontrol (Tombol) */
+.controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.control-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--mode-btn-bg);
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.control-btn.main {
+    width: 90px;
+    height: 90px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* Warna Tombol Dinamis */
+.control-btn.start {
+    background-color: var(--color-start);
+    color: #fff;
+}
+.control-btn.stop {
+    background-color: var(--color-stop);
+    color: #fff;
+}
+.control-btn.neutral {
+    background-color: var(--color-neutral);
+    color: #fff;
+}
+
+.control-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+.control-btn:not(:disabled):active {
+    transform: translateY(0);
+}
+
+/* 9. Input Timer */
+.timer-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.timer-inputs input {
+    width: 80px;
+    padding: 15px 0;
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--text-color);
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+    -moz-appearance: textfield; /* Sembunyikan panah di Firefox */
+}
+.timer-inputs input::-webkit-outer-spin-button,
+.timer-inputs input::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Sembunyikan panah di Chrome/Safari */
+    margin: 0;
+}
+.timer-inputs span {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 36px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* 10. Daftar Lap (Stopwatch) */
+#lap-list {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: var(--input-bg);
+    border-radius: 10px;
+    padding: 10px;
+}
+#lap-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-family: 'Roboto Mono', monospace;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+#lap-list li:last-child {
+    border-bottom: none;
+}
+#lap-list li .lap-time {
+    font-weight: 600;
+}
+#lap-list li .lap-diff {
+    color: var(--color-lap-text);
+}
+
+/* 11. Responsif */
+@media (max-width: 400px) {
+    .container {
+        padding: 20px;
+    }
+    .display {
+        font-size: 44px;
+    }
+    .timer-inputs input {
+        width: 65px;
+        font-size: 32px;
+    }
+    .timer-inputs span {
+        font-size: 28px;
+    }
+    .control-btn {
+        width: 70px;
+        height: 70px;
+        font-size: 20px;
+    }
+    .control-btn.main {
+        width: 80px;
+        height: 80px;
+        font-size: 24px;
+    }
+}
